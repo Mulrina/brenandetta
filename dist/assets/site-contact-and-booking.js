@@ -41,8 +41,17 @@
   let openGallery = null;
 
   root.addEventListener('click', event => {
-    const button = event.target.closest('#domes button');
-    if (button?.textContent.trim() === 'Все фото') galleryTrigger = button;
+    const button = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!button) return;
+
+    const label = button.textContent.trim();
+    if (label === 'Забронировать' && document.body.dataset.page !== 'booking' && button.closest('header, nav')) {
+      event.preventDefault();
+      event.stopPropagation();
+      window.location.assign('./booking.html');
+    } else if (label === 'Все фото' && button.closest('#domes')) {
+      galleryTrigger = button;
+    }
   }, true);
 
   function updateGalleryFocus() {
