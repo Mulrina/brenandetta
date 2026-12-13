@@ -37,14 +37,52 @@
     form.parentElement.classList.add('booking-widget-card');
   }
 
+  let galleryTrigger = null;
+  let openGallery = null;
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('#domes button');
+    if (button?.textContent.trim() === 'Все фото') galleryTrigger = button;
+  }, true);
+
+  function updateGalleryFocus() {
+    if (!galleryTrigger) return;
+
+    if (openGallery && !openGallery.isConnected) {
+      if (galleryTrigger.isConnected && document.activeElement === document.body) {
+        galleryTrigger.focus({ preventScroll: true });
+      }
+      openGallery = null;
+      galleryTrigger = null;
+      return;
+    }
+
+    if (!openGallery) {
+      const dialog = root.querySelector('[role="dialog"][aria-modal="true"]');
+      const close = dialog?.querySelector('button[aria-label="Закрыть"]');
+      if (close && dialog.querySelector('button[aria-label="Следующее фото"]')) {
+        openGallery = dialog;
+        close.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function nameBookingIframe() {
+    const iframe = root.querySelector('#booking_iframe iframe');
+    const title = 'Онлайн-бронирование BERNANDETTA — Bnovo';
+    if (iframe && iframe.title !== title) iframe.title = title;
+  }
+
   function updatePage() {
     updatePhoneLinks();
     styleBookingForm();
+    updateGalleryFocus();
+    nameBookingIframe();
   }
 
   updatePage();
   new MutationObserver(updatePage).observe(root, {
     subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['href', 'aria-label']
+    attributeFilter: ['href', 'aria-label', 'title']
   });
 })();
