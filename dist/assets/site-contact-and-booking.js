@@ -1,0 +1,50 @@
+(() => {
+  const root = document.getElementById('root');
+  if (!root) return;
+
+  const oldPhone = '+7 (906) 510-30-77';
+  const phone = '+7 (962) 157-59-71';
+  const oldHref = 'tel:+79065103077';
+  const phoneHref = 'tel:+79621575971';
+
+  function updatePhoneLinks() {
+    root.querySelectorAll(`a[href="${oldHref}"], a[href="${phoneHref}"]`).forEach(link => {
+      if (link.getAttribute('href') === oldHref) link.setAttribute('href', phoneHref);
+      if (link.textContent === oldPhone) link.textContent = phone;
+      const label = link.getAttribute('aria-label');
+      if (label?.includes(oldPhone)) link.setAttribute('aria-label', label.replace(oldPhone, phone));
+    });
+  }
+
+  function styleBookingForm() {
+    if (document.body.dataset.page === 'booking') return;
+    const form = root.querySelector('#booking form');
+    const heading = form?.closest('.wrap')?.querySelector('h2');
+    if (!heading || form.classList.contains('booking-widget-form')) return;
+
+    const kicker = document.createElement('p');
+    kicker.className = 'booking-widget-kicker';
+    kicker.textContent = 'Бронирование';
+    heading.before(kicker);
+    heading.classList.add('booking-widget-title');
+
+    const description = document.createElement('p');
+    description.className = 'booking-widget-description';
+    description.textContent = 'Выберите даты — покажем свободные сферы и актуальные цены. Онлайн-оплата и подтверждение на почту.';
+    heading.after(description);
+
+    form.classList.add('booking-widget-form');
+    form.parentElement.classList.add('booking-widget-card');
+  }
+
+  function updatePage() {
+    updatePhoneLinks();
+    styleBookingForm();
+  }
+
+  updatePage();
+  new MutationObserver(updatePage).observe(root, {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ['href', 'aria-label']
+  });
+})();
