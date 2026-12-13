@@ -1,3 +1,12 @@
+body:not([data-page="booking"]) #booking {
+  background: #f3e3de !important;
+  padding-block-end: 40px !important;
+}
+
+#booking + #benefits {
+  padding-block-start: 36px !important;
+}
+
 #booking .booking-widget-kicker {
   margin: 0 0 18px;
   color: #665450;
@@ -64,6 +73,8 @@
 }
 
 @media (max-width: 767px) {
+  body:not([data-page="booking"]) #booking { padding-block-end: 28px !important; }
+  #booking + #benefits { padding-block-start: 24px !important; }
   #booking .booking-widget-title { margin-bottom: 18px !important; }
   #booking .booking-widget-description { margin-bottom: 24px; }
   #booking .booking-widget-card { padding: 16px !important; border-radius: 22px !important; }
