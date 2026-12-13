@@ -55,11 +55,13 @@
   border: 1px solid #e4d6d0;
   border-radius: 16px;
   padding: 12px 18px;
-  margin: 0 0 20px;
+  margin: 20px 0;
   font: 14px/1.65 Manrope, system-ui, sans-serif;
 }
 #booking-support:not([data-enhanced]) { max-width: 720px; margin: 0 auto 24px; }
-#booking-support p { margin: 0; }
+#booking-support summary { cursor: pointer; font-weight: 600; }
+#booking-support p { margin: 6px 0 0; }
+#booking-status:empty { display: none; }
 #booking-support a { display: inline-block; margin-inline-end: 14px; padding-block: 4px; }
 
 .small-booking-link { display: none; }

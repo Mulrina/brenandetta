@@ -19,8 +19,8 @@
     <meta property="og:url" content="https://mulrina.github.io/brenandetta/booking.html" />
     <meta property="og:image" content="https://mulrina.github.io/brenandetta/img/hero-poster.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="./assets/site-audit.css?v=1" />
-    <script defer src="./assets/site-audit.js?v=2"></script>
+    <link rel="stylesheet" href="./assets/site-audit.css?v=2" />
+    <script defer src="./assets/site-audit.js?v=3"></script>
   </head>
   <body data-page="booking">
     <template id="bnovo-booking-template">
@@ -62,11 +62,12 @@
         <p><a href="./">На главную</a> · <a href="tel:+79621575971">Позвонить администратору</a></p>
       </main>
     </div>
-    <aside id="booking-support" aria-label="Другие способы бронирования">
-      <p>Если встроенная форма недоступна, откройте Bnovo напрямую или позвоните администратору.</p>
-      <p><a href="https://reservationsteps.ru/rooms/index/c7f1cc6c-fc72-4471-b698-0c51590408bf?lang=ru" data-bnovo-direct>Открыть Bnovo напрямую</a>
+    <details id="booking-support">
+      <summary>Помощь с бронированием</summary>
+      <p>Если форма недоступна, откройте Bnovo в новой вкладке или позвоните администратору.</p>
+      <p><a href="https://reservationsteps.ru/rooms/index/c7f1cc6c-fc72-4471-b698-0c51590408bf?lang=ru" data-bnovo-direct target="_blank" rel="noopener">Открыть Bnovo в новой вкладке</a>
       <a href="tel:+79621575971">+7 (962) 157-59-71</a></p>
       <p id="booking-status" role="status"></p>
-    </aside>
+    </details>
   </body>
 </html>

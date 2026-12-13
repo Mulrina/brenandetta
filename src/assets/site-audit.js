@@ -107,6 +107,11 @@
     moduleReady = true;
     const status = document.getElementById('booking-status');
     if (status) status.textContent = '';
+    const heading = root.querySelector('#booking h1');
+    if (support?.previousElementSibling === heading && !support.contains(document.activeElement)) {
+      support.open = false;
+      heading.parentElement.append(support);
+    }
     report('booking_module_ready');
   });
 
@@ -115,7 +120,7 @@
     const heading = root.querySelector('#booking h1');
     if (!heading) return;
     support.dataset.enhanced = 'true';
-    heading.after(support);
+    heading.parentElement.append(support);
 
     const direct = support.querySelector('a[data-bnovo-direct]');
     const search = new URLSearchParams(location.search);
@@ -130,8 +135,10 @@
 
     setTimeout(() => {
       if (!moduleReady) {
-        document.getElementById('booking-status').textContent =
-          'Форма загружается дольше обычного. Можно открыть Bnovo отдельно или позвонить.';
+        support.open = true;
+        const status = document.getElementById('booking-status');
+        status.textContent = 'Форма загружается дольше обычного.';
+        heading.after(support);
         report('booking_module_timeout');
       }
     }, 10000);
