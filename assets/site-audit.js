@@ -223,7 +223,7 @@
     if (heading === 'Правила проживания') {
       const intro = [...overlay.querySelectorAll('p')].find(p => p.textContent.includes('будут добавлены'));
       if (intro) {
-        intro.textContent = 'Правила проживания в глэмпинге BERNANDETTA. Проверьте условия оплаты и отмены в выбранном тарифе Bnovo. Если условия требуют уточнения, свяжитесь с администратором до оплаты.';
+        intro.textContent = 'Общие условия бронирования будут опубликованы позже. До оплаты проверьте условия отмены и предоплаты в выбранном тарифе Bnovo или уточните их у администратора.';
       }
     }
 
@@ -237,8 +237,11 @@
         contact.href = 'mailto:kamenevaev@yandex.ru';
         contact.textContent = 'Написать администратору по вопросам обработки данных';
         const after = placeholder.nextElementSibling;
-        placeholder.replaceChildren(read);
-        after?.replaceChildren(contact);
+        const documents = document.createElement('p');
+        documents.append(read, document.createTextNode(' · '), contact);
+        placeholder.textContent = 'Политика обработки персональных данных будет опубликована позже.';
+        if (after) after.replaceWith(documents);
+        else placeholder.after(documents);
       }
     }
   }
